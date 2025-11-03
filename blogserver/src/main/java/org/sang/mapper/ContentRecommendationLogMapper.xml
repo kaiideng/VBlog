@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.sang.mapper.ContentRecommendationLogMapper">
+    <insert id="insert" parameterType="org.sang.bean.ContentRecommendationLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO content_recommendation_log SET 
+        user_id=#{userId},
+        content_id=#{contentId},
+        recommendation_type=#{recommendationType},
+        recommendation_time=#{recommendationTime},
+        user_action=#{userAction},
+        action_time=#{actionTime},
+        feedback=#{feedback},
+        score=#{score}
+    </insert>
+
+    <update id="update" parameterType="org.sang.bean.ContentRecommendationLog">
+        UPDATE content_recommendation_log SET 
+        user_id=#{userId},
+        content_id=#{contentId},
+        recommendation_type=#{recommendationType},
+        recommendation_time=#{recommendationTime},
+        user_action=#{userAction},
+        action_time=#{actionTime},
+        feedback=#{feedback},
+        score=#{score}
+        WHERE id=#{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Long">
+        DELETE FROM content_recommendation_log WHERE id=#{id}
+    </delete>
+
+    <select id="selectById" parameterType="Long" resultType="org.sang.bean.ContentRecommendationLog">
+        SELECT 
+        id,
+        user_id as userId,
+        content_id as contentId,
+        recommendation_type as recommendationType,
+        recommendation_time as recommendationTime,
+        user_action as userAction,
+        action_time as actionTime,
+        feedback,
+        score
+        FROM content_recommendation_log WHERE id=#{id}
+    </select>
+
+    <select id="selectByUserId" parameterType="Long" resultType="org.sang.bean.ContentRecommendationLog">
+        SELECT 
+        id,
+        user_id as userId,
+        content_id as contentId,
+        recommendation_type as recommendationType,
+        recommendation_time as recommendationTime,
+        user_action as userAction,
+        action_time as actionTime,
+        feedback,
+        score
+        FROM content_recommendation_log WHERE user_id=#{userId}
+    </select>
+
+    <select id="selectByContentId" parameterType="Long" resultType="org.sang.bean.ContentRecommendationLog">
+        SELECT 
+        id,
+        user_id as userId,
+        content_id as contentId,
+        recommendation_type as recommendationType,
+        recommendation_time as recommendationTime,
+        user_action as userAction,
+        action_time as actionTime,
+        feedback,
+        score
+        FROM content_recommendation_log WHERE content_id=#{contentId}
+    </select>
+
+    <select id="selectByRecommendationType" parameterType="String" resultType="org.sang.bean.ContentRecommendationLog">
+        SELECT 
+        id,
+        user_id as userId,
+        content_id as contentId,
+        recommendation_type as recommendationType,
+        recommendation_time as recommendationTime,
+        user_action as userAction,
+        action_time as actionTime,
+        feedback,
+        score
+        FROM content_recommendation_log WHERE recommendation_type=#{recommendationType}
+    </select>
+
+    <select id="selectAll" resultType="org.sang.bean.ContentRecommendationLog">
+        SELECT 
+        id,
+        user_id as userId,
+        content_id as contentId,
+        recommendation_type as recommendationType,
+        recommendation_time as recommendationTime,
+        user_action as userAction,
+        action_time as actionTime,
+        feedback,
+        score
+        FROM content_recommendation_log
+    </select>
+</mapper>

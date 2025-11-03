@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.sang.mapper.UserContentPreferenceMapper">
+    <insert id="insert" parameterType="org.sang.bean.UserContentPreference" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user_content_preference SET 
+        user_id=#{userId},
+        preferred_tags=#{preferredTags, typeHandler=org.apache.ibatis.type.StringListTypeHandler},
+        preferred_categories=#{preferredCategories, typeHandler=org.apache.ibatis.type.LongListTypeHandler},
+        preferred_content_types=#{preferredContentTypes},
+        create_time=#{createTime},
+        update_time=#{updateTime},
+        weight=#{weight}
+    </insert>
+
+    <update id="update" parameterType="org.sang.bean.UserContentPreference">
+        UPDATE user_content_preference SET 
+        user_id=#{userId},
+        preferred_tags=#{preferredTags, typeHandler=org.apache.ibatis.type.StringListTypeHandler},
+        preferred_categories=#{preferredCategories, typeHandler=org.apache.ibatis.type.LongListTypeHandler},
+        preferred_content_types=#{preferredContentTypes},
+        create_time=#{createTime},
+        update_time=#{updateTime},
+        weight=#{weight}
+        WHERE id=#{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Long">
+        DELETE FROM user_content_preference WHERE id=#{id}
+    </delete>
+
+    <select id="selectById" parameterType="Long" resultType="org.sang.bean.UserContentPreference">
+        SELECT 
+        id,
+        user_id as userId,
+        preferred_tags as preferredTags,
+        preferred_categories as preferredCategories,
+        preferred_content_types as preferredContentTypes,
+        create_time as createTime,
+        update_time as updateTime,
+        weight
+        FROM user_content_preference WHERE id=#{id}
+    </select>
+
+    <select id="selectByUserId" parameterType="Long" resultType="org.sang.bean.UserContentPreference">
+        SELECT 
+        id,
+        user_id as userId,
+        preferred_tags as preferredTags,
+        preferred_categories as preferredCategories,
+        preferred_content_types as preferredContentTypes,
+        create_time as createTime,
+        update_time as updateTime,
+        weight
+        FROM user_content_preference WHERE user_id=#{userId}
+    </select>
+
+    <select id="selectAll" resultType="org.sang.bean.UserContentPreference">
+        SELECT 
+        id,
+        user_id as userId,
+        preferred_tags as preferredTags,
+        preferred_categories as preferredCategories,
+        preferred_content_types as preferredContentTypes,
+        create_time as createTime,
+        update_time as updateTime,
+        weight
+        FROM user_content_preference
+    </select>
+</mapper>

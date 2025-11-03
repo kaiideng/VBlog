@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="org.sang.mapper.OperationStrategyMapper">
+    <resultMap id="operationStrategyResultMap" type="org.sang.bean.OperationStrategy">
+        <id column="id" property="id"/>
+        <result column="strategy_name" property="strategyName"/>
+        <result column="strategy_type" property="strategyType"/>
+        <result column="applicable_scenario" property="applicableScenario"/>
+        <result column="execution_rules" property="executionRules"/>
+        <result column="target_metrics" property="targetMetrics"/>
+        <result column="status" property="status"/>
+        <result column="creator_id" property="creatorId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insertOperationStrategy" parameterType="org.sang.bean.OperationStrategy">
+        INSERT INTO operation_strategy (
+            strategy_name, strategy_type, applicable_scenario, execution_rules, target_metrics, status, creator_id, create_time, update_time
+        ) VALUES (
+            #{strategyName}, #{strategyType}, #{applicableScenario}, #{executionRules}, #{targetMetrics}, #{status}, #{creatorId}, #{createTime}, #{updateTime}
+        )
+    </insert>
+
+    <select id="getOperationStrategyById" resultMap="operationStrategyResultMap">
+        SELECT * FROM operation_strategy WHERE id = #{id}
+    </select>
+
+    <select id="getOperationStrategiesByType" resultMap="operationStrategyResultMap">
+        SELECT * FROM operation_strategy WHERE strategy_type = #{strategyType}
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="getAllOperationStrategies" resultMap="operationStrategyResultMap">
+        SELECT * FROM operation_strategy
+        ORDER BY create_time DESC
+    </select>
+
+    <update id="updateOperationStrategy" parameterType="org.sang.bean.OperationStrategy">
+        UPDATE operation_strategy SET
+            strategy_name = #{strategyName},
+            strategy_type = #{strategyType},
+            applicable_scenario = #{applicableScenario},
+            execution_rules = #{executionRules},
+            target_metrics = #{targetMetrics},
+            status = #{status},
+            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteOperationStrategy">
+        DELETE FROM operation_strategy WHERE id = #{id}
+    </delete>
+
+    <select id="getOperationStrategiesByStatus" resultMap="operationStrategyResultMap">
+        SELECT * FROM operation_strategy WHERE status = #{status}
+        ORDER BY create_time DESC
+    </select>
+</mapper>

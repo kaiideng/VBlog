@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="org.sang.mapper.UserBehaviorFunnelMapper">
+    <resultMap id="userBehaviorFunnelResultMap" type="org.sang.bean.UserBehaviorFunnel">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="behavior_type" property="behaviorType"/>
+        <result column="from_page" property="fromPage"/>
+        <result column="to_page" property="toPage"/>
+        <result column="stay_duration" property="stayDuration"/>
+        <result column="behavior_time" property="behaviorTime"/>
+        <result column="ip_address" property="ipAddress"/>
+        <result column="user_agent" property="userAgent"/>
+    </resultMap>
+
+    <insert id="insertUserBehaviorFunnel" parameterType="org.sang.bean.UserBehaviorFunnel">
+        INSERT INTO user_behavior_funnel (
+            user_id, behavior_type, from_page, to_page, stay_duration, behavior_time, ip_address, user_agent
+        ) VALUES (
+            #{userId}, #{behaviorType}, #{fromPage}, #{toPage}, #{stayDuration}, #{behaviorTime}, #{ipAddress}, #{userAgent}
+        )
+    </insert>
+
+    <select id="getUserBehaviorFunnelByUserIdAndDateRange" resultMap="userBehaviorFunnelResultMap">
+        SELECT * FROM user_behavior_funnel
+        WHERE user_id = #{userId} AND behavior_time BETWEEN #{startDate} AND #{endDate}
+        ORDER BY behavior_time ASC
+    </select>
+
+    <select id="getUserBehaviorFunnelByTypeAndDateRange" resultMap="userBehaviorFunnelResultMap">
+        SELECT * FROM user_behavior_funnel
+        WHERE behavior_type = #{behaviorType} AND behavior_time BETWEEN #{startDate} AND #{endDate}
+        ORDER BY behavior_time ASC
+    </select>
+
+    <select id="getFunnelStatisticsByDateRange" resultMap="userBehaviorFunnelResultMap">
+        SELECT
+            NULL AS id,
+            NULL AS user_id,
+            behavior_type,
+            NULL AS from_page,
+            NULL AS to_page,
+            NULL AS stay_duration,
+            NULL AS behavior_time,
+            NULL AS ip_address,
+            NULL AS user_agent,
+            COUNT(*) AS behavior_count
+        FROM user_behavior_funnel
+        WHERE behavior_time BETWEEN #{startDate} AND #{endDate}
+        GROUP BY behavior_type
+        ORDER BY behavior_count DESC
+    </select>
+
+    <select id="getAverageStayDurationByPage" resultType="java.lang.Long">
+        SELECT AVG(stay_duration) FROM user_behavior_funnel
+        WHERE to_page = #{page} AND behavior_time BETWEEN #{startDate} AND #{endDate} AND stay_duration > 0
+    </select>
+</mapper>

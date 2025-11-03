@@ -8,6 +8,9 @@ import DataCharts from '@/components/DataCharts'
 import PostArticle from '@/components/PostArticle'
 import UserMana from '@/components/UserMana'
 import BlogDetail from '@/components/BlogDetail'
+import DataCockpit from '@/components/DataCockpit'
+import ContentComparison from '@/components/ContentComparison'
+import OperationAssistant from '@/components/OperationAssistant'
 
 Vue.use(Router)
 
@@ -85,19 +88,4 @@ export default new Router({
           component: CateMana
         }
       ]
-    }, {
-      path: '/home',
-      component: Home,
-      name: '数据统计',
-      iconCls: 'fa fa-bar-chart',
-      children: [
-        {
-          path: '/charts',
-          iconCls: 'fa fa-bar-chart',
-          name: '数据统计',
-          component: DataCharts
-        }
-      ]
-    }
-  ]
-})
+    }, {      path: '/home',      component: Home,      name: '数据统计',      iconCls: 'fa fa-bar-chart',      children: [        {          path: '/charts',          iconCls: 'fa fa-bar-chart',          name: '数据统计',          component: DataCharts        }      ]    }, {      path: '/home',      component: Home,      name: '数据洞察与运营工具',      iconCls: 'fa fa-lightbulb-o',      children: [        {          path: '/dataCockpit',          name: '数据驾驶舱',          component: DataCockpit        },        {          path: '/contentComparison',          name: '内容效果对比',          component: ContentComparison        },        {          path: '/operationAssistant',          name: '智能运营助手',          component: OperationAssistant        }      ]    }  ]})

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="org.sang.mapper.ContentDataDailyMapper">
+    <resultMap id="contentDataDailyResultMap" type="org.sang.bean.ContentDataDaily">
+        <id column="id" property="id"/>
+        <result column="article_id" property="articleId"/>
+        <result column="user_id" property="userId"/>
+        <result column="data_date" property="dataDate"/>
+        <result column="page_view" property="pageView"/>
+        <result column="like_count" property="likeCount"/>
+        <result column="comment_count" property="commentCount"/>
+        <result column="share_count" property="shareCount"/>
+        <result column="source_channels" property="sourceChannels"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insertContentDataDaily" parameterType="org.sang.bean.ContentDataDaily">
+        INSERT INTO content_data_daily (
+            article_id, user_id, data_date, page_view, like_count, comment_count, share_count, source_channels, create_time
+        ) VALUES (
+            #{articleId}, #{userId}, #{dataDate}, #{pageView}, #{likeCount}, #{commentCount}, #{shareCount}, #{sourceChannels}, #{createTime}
+        )
+    </insert>
+
+    <select id="getContentDataDailyByArticleIdAndDate" resultMap="contentDataDailyResultMap">
+        SELECT * FROM content_data_daily
+        WHERE article_id = #{articleId} AND data_date = #{dataDate}
+    </select>
+
+    <select id="getContentDataDailyByArticleIdAndDateRange" resultMap="contentDataDailyResultMap">
+        SELECT * FROM content_data_daily
+        WHERE article_id = #{articleId} AND data_date BETWEEN #{startDate} AND #{endDate}
+        ORDER BY data_date ASC
+    </select>
+
+    <select id="getContentDataDailyByUserIdAndDateRange" resultMap="contentDataDailyResultMap">
+        SELECT * FROM content_data_daily
+        WHERE user_id = #{userId} AND data_date BETWEEN #{startDate} AND #{endDate}
+        ORDER BY data_date ASC
+    </select>
+
+    <update id="updateContentDataDaily" parameterType="org.sang.bean.ContentDataDaily">
+        UPDATE content_data_daily SET
+            page_view = #{pageView},
+            like_count = #{likeCount},
+            comment_count = #{commentCount},
+            share_count = #{shareCount},
+            source_channels = #{sourceChannels}
+        WHERE id = #{id}
+    </update>
+
+    <select id="getTotalContentDataByDate" resultMap="contentDataDailyResultMap">
+        SELECT
+            NULL AS id,
+            NULL AS article_id,
+            NULL AS user_id,
+            data_date,
+            SUM(page_view) AS page_view,
+            SUM(like_count) AS like_count,
+            SUM(comment_count) AS comment_count,
+            SUM(share_count) AS share_count,
+            NULL AS source_channels,
+            NULL AS create_time
+        FROM content_data_daily
+        WHERE data_date = #{dataDate}
+        GROUP BY data_date
+    </select>
+
+    <select id="getTotalContentDataByDateRange" resultMap="contentDataDailyResultMap">
+        SELECT
+            NULL AS id,
+            NULL AS article_id,
+            NULL AS user_id,
+            data_date,
+            SUM(page_view) AS page_view,
+            SUM(like_count) AS like_count,
+            SUM(comment_count) AS comment_count,
+            SUM(share_count) AS share_count,
+            NULL AS source_channels,
+            NULL AS create_time
+        FROM content_data_daily
+        WHERE data_date BETWEEN #{startDate} AND #{endDate}
+        GROUP BY data_date
+        ORDER BY data_date ASC
+    </select>
+</mapper>

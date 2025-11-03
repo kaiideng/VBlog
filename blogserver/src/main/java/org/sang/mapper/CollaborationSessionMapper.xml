@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.sang.mapper.CollaborationSessionMapper">
+    
+    <insert id="createSession" parameterType="org.sang.bean.CollaborationSession" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO collaboration_session SET 
+            article_id=#{articleId},
+            creator_id=#{creatorId},
+            created_at=#{createdAt},
+            updated_at=#{updatedAt},
+            status=#{status}
+    </insert>
+    
+    <update id="updateSession" parameterType="org.sang.bean.CollaborationSession">
+        UPDATE collaboration_session SET 
+            article_id=#{articleId},
+            creator_id=#{creatorId},
+            updated_at=#{updatedAt},
+            status=#{status}
+        WHERE id=#{id}
+    </update>
+    
+    <select id="getSessionById" parameterType="Long" resultMap="BaseResultMap">
+        SELECT cs.*, a.title AS article_title, u.nickname AS creator_nickname
+        FROM collaboration_session cs
+        LEFT JOIN article a ON cs.article_id = a.id
+        LEFT JOIN user u ON cs.creator_id = u.id
+        WHERE cs.id=#{id}
+    </select>
+    
+    <select id="getSessionsByArticleId" parameterType="Long" resultMap="BaseResultMap">
+        SELECT cs.*, a.title AS article_title, u.nickname AS creator_nickname
+        FROM collaboration_session cs
+        LEFT JOIN article a ON cs.article_id = a.id
+        LEFT JOIN user u ON cs.creator_id = u.id
+        WHERE cs.article_id=#{articleId}
+        ORDER BY cs.updated_at DESC
+    </select>
+    
+    <select id="getSessionsByCreatorId" parameterType="Long" resultMap="BaseResultMap">
+        SELECT cs.*, a.title AS article_title, u.nickname AS creator_nickname
+        FROM collaboration_session cs
+        LEFT JOIN article a ON cs.article_id = a.id
+        LEFT JOIN user u ON cs.creator_id = u.id
+        WHERE cs.creator_id=#{creatorId}
+        ORDER BY cs.updated_at DESC
+    </select>
+    
+    <select id="getSessionsByStatus" parameterType="String" resultMap="BaseResultMap">
+        SELECT cs.*, a.title AS article_title, u.nickname AS creator_nickname
+        FROM collaboration_session cs
+        LEFT JOIN article a ON cs.article_id = a.id
+        LEFT JOIN user u ON cs.creator_id = u.id
+        WHERE cs.status=#{status}
+        ORDER BY cs.updated_at DESC
+    </select>
+    
+    <delete id="deleteSessionById" parameterType="Long">
+        DELETE FROM collaboration_session WHERE id=#{id}
+    </delete>
+    
+    <update id="updateSessionStatus">
+        UPDATE collaboration_session SET status=#{status} WHERE id=#{id}
+    </update>
+    
+    <resultMap id="BaseResultMap" type="org.sang.bean.CollaborationSession">
+        <id column="id" property="id"/>
+        <result column="article_id" property="articleId"/>
+        <result column="creator_id" property="creatorId"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="status" property="status"/>
+        
+        <!-- 关联的文章对象 -->
+        <association property="article" javaType="org.sang.bean.Article">
+            <id column="article_id" property="id"/>
+            <result column="article_title" property="title"/>
+        </association>
+        
+        <!-- 关联的创建者对象 -->
+        <association property="creator" javaType="org.sang.bean.User">
+            <id column="creator_id" property="id"/>
+            <result column="creator_nickname" property="nickname"/>
+        </association>
+    </resultMap>
+    
+</mapper>
